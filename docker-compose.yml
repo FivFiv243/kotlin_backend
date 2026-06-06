@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+
+  kursach-db:
+    image: postgres:16
+    container_name: car_catalog_db
+    restart: always
+
+    environment:
+      POSTGRES_DB: car_catalog
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+#  app:
+#    build: .
+#    container_name: car_catalog_app
+#    restart: always
+#
+#    depends_on:
+#      - postgres
+#
+#    ports:
+#      - "8080:8080"
+#
+#    environment:
+#      DB_URL: jdbc:postgresql://postgres:5432/car_catalog
+#      DB_USER: postgres
+#      DB_PASSWORD: postgres
+#      JWT_SECRET: super-secret
+
+volumes:
+  postgres_data:
